@@ -14,3 +14,16 @@ Estrutura de Dados e Algoritmos no terceiro período na UFCG.
 ```bash
 docker compose up
 ```
+
+## Pegando o Token Id do firebase:
+
+```bash
+curl -s -X POST \
+  "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=SUA_WEB_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "usuario@exemplo.com",
+    "password": "sua-senha",
+    "returnSecureToken": true
+  }'
+```
