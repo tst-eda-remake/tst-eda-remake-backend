@@ -19,28 +19,10 @@ services:
     networks:
       - app_network
 
-  firebase_emulator:
-    image: andreysenov/firebase-tools:latest
-
-    ports:
-      - "4000:4000"
-      - "9099:9099"
-      - "8080:8080"
-      - "9199:9199"
-    volumes:
-      - ./config/firebase:/home/node/config/firebase
-    working_dir: /home/node/app
-    environment:
-      - FIREBASE_AUTH_EMULATOR_HOST=localhost:9099
-      - FIREBASE_TOKEN=token_falso_para_evitar_o_aviso
-    
-    command: firebase emulators:start --project=tst-eda-remake-demo --only auth --config=/home/node/config/firebase/firebase.json
-    networks:
-      - app_network
-
   fastapi:
-    build: .
-
+    build: 
+      context: .
+      target: dev
     ports:
       - "8000:8000"
     volumes:
@@ -49,14 +31,11 @@ services:
     environment:
       - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-root}@postgres:5432/${POSTGRES_DB:-my_database}
       - PATH_FIREBASE_CREDENTIALS=${PATH_FIREBASE_CREDENTIALS}    
-      - FIREBASE_AUTH_EMULATOR_HOST=firebase_emulator:9099
     depends_on:
       postgres:
         condition: "service_healthy"
     networks:
       - app_network
-
-    command: uv run fastapi dev app/main.py --host 0.0.0.0 --port 8000
 
 networks:
   app_network:
