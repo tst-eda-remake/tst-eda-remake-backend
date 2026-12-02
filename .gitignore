@@ -217,4 +217,4 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-tst-backend/config/firebase/firebase.json
+tst-backend/config/firebase/*
