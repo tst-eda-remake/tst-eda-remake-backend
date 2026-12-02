@@ -1,17 +1,15 @@
 [project]
 name = "tst-backend"
 version = "0.1.0"
-description = "Add your description here"
+description = "tst project"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.13,<3.15"
 dependencies = [
     "email-validator>=2.3.0",
     "fastapi-pagination>=0.15.15",
     "fastapi[standard]>=0.136.1",
     "firebase-admin>=7.4.0",
-    "psycopg2-binary>=2.9.12",
     "pydantic-extra-types>=2.11.1",
-    "pytest>=9.0.3",
     "sqlalchemy[postgresql-psycopgbinary]>=2.0.49",
 ]
 
